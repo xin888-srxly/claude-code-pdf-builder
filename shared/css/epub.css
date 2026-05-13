@@ -1,0 +1,225 @@
+/* EPUB styles — Claude Code docs */
+
+body {
+    font-family: "PingFang SC", "Heiti SC", "Noto Sans SC", sans-serif;
+    font-size: 1em;
+    line-height: 1.8;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 1.6em;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid #333;
+    color: #111;
+}
+
+h2 {
+    font-size: 1.3em;
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
+    color: #222;
+}
+
+h3 {
+    font-size: 1.1em;
+    margin-top: 1.2em;
+    margin-bottom: 0.3em;
+    color: #333;
+}
+
+h4 {
+    font-size: 1em;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    color: #444;
+}
+
+p {
+    margin-bottom: 0.6em;
+    text-align: justify;
+}
+
+/* Source attribution */
+.source-attr {
+    font-size: 0.85em;
+    color: #888;
+    margin-bottom: 1em;
+    padding: 0.3em 0.6em;
+    background: #f7f7f7;
+    border-left: 3px solid #ccc;
+}
+
+/* English fallback notice */
+.fallback-note {
+    font-size: 0.85em;
+    color: #a04000;
+    margin-bottom: 1em;
+    padding: 0.4em 0.6em;
+    background: #fff8f0;
+    border-left: 3px solid #e09040;
+}
+
+/* Code blocks */
+pre {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.8em 1em;
+    font-size: 0.85em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0.8em 0;
+    overflow-x: auto;
+}
+
+/* ASCII diagrams — prevent line wrapping */
+pre.ascii-diagram-fallback {
+    white-space: pre;
+    word-break: normal;
+    word-wrap: normal;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.3;
+    border-left: 3px solid #4a90d9;
+    background: #f8f9fa;
+}
+
+/* Architecture HTML diagrams */
+.arch-diagram {
+    margin: 1em 0;
+    padding: 0.8em;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.arch-layer {
+    margin: 0.5em 0;
+    padding: 0.6em;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.arch-layer-title {
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 0.4em;
+    color: #333;
+}
+
+.arch-nodes-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0.3em 0;
+}
+
+.arch-node {
+    flex: 1 1 auto;
+    min-width: 80px;
+    padding: 0.4em 0.6em;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #f0f4ff;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.arch-card {
+    flex: 1 1 auto;
+    min-width: 120px;
+    padding: 0.5em 0.7em;
+    border: 1px solid #ddd;
+    border-left: 3px solid #4a90d9;
+    border-radius: 3px;
+    background: #f8faff;
+    font-size: 0.9em;
+}
+
+.arch-arrow {
+    text-align: center;
+    color: #4a90d9;
+    font-size: 1em;
+    margin: 0.3em 0;
+    letter-spacing: 0.5em;
+}
+
+code {
+    font-family: "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 0.85em;
+    background: #f0f0f0;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8em 0;
+    font-size: 0.9em;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.4em 0.6em;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f0f0f0;
+    font-weight: 600;
+}
+
+/* Blockquotes */
+blockquote {
+    margin: 0.8em 0;
+    padding: 0.5em 0.8em;
+    border-left: 4px solid #666;
+    background: #fafafa;
+    font-style: normal;
+}
+
+blockquote p {
+    margin: 0.3em 0;
+}
+
+/* Lists */
+ul, ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.2em;
+}
+
+/* Links */
+a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.external-link {
+    color: #1a73e8;
+}
+
+/* Horizontal rule */
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 1em 0;
+}

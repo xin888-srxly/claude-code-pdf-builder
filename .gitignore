@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+cache/
+output/
+*.egg-info/
+dist/
+build/
+.DS_Store
+hermes-agent/

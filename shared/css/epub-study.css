@@ -1,0 +1,489 @@
+/* EPUB Study styles — MarginNote4-optimized for iPad reading */
+/* STANDALONE: includes all base styles plus study-specific rules */
+/* No flexbox — MarginNote4 compat */
+
+/* ─── Base overrides ─────────────────────────────────── */
+
+body {
+    font-family: "PingFang SC", "Heiti SC", "Noto Sans SC", sans-serif;
+    font-size: 1.1em;
+    line-height: 2.0;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 1.6em;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid #333;
+    color: #111;
+}
+
+h2 {
+    font-size: 1.35em;
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
+    color: #222;
+}
+
+h3 {
+    font-size: 1.15em;
+    margin-top: 1.2em;
+    margin-bottom: 0.3em;
+    color: #333;
+}
+
+h4 {
+    font-size: 1.1em;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    color: #444;
+}
+
+h5 {
+    font-size: 1.05em;
+    margin-top: 0.9em;
+    margin-bottom: 0.2em;
+    color: #555;
+}
+
+p {
+    margin-bottom: 0.6em;
+    text-align: justify;
+}
+
+/* ─── Source attribution (dimmed) ────────────────────── */
+
+.source-attr {
+    font-size: 0.8em;
+    color: #aaa;
+    margin-bottom: 1em;
+    padding: 0.3em 0.6em;
+    background: #f9f9f9;
+    border-left: 3px solid #ddd;
+}
+
+/* ─── English fallback notice ────────────────────────── */
+
+.fallback-note {
+    font-size: 0.85em;
+    color: #a04000;
+    margin-bottom: 1em;
+    padding: 0.4em 0.6em;
+    background: #fff8f0;
+    border-left: 3px solid #e09040;
+}
+
+/* ─── Code blocks (scrollable, no wrapping) ──────────── */
+
+pre {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.8em 1em;
+    font-size: 0.85em;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+    margin: 0.8em 0;
+}
+
+/* ASCII diagram fallback (no wrapping) */
+
+pre.ascii-diagram-fallback {
+    white-space: pre;
+    word-break: normal;
+    overflow-x: auto;
+    font-size: 0.8em;
+    line-height: 1.3;
+    border-left: 3px solid #4a90d9;
+    background: #f8f9fa;
+}
+
+/* ─── Architecture HTML diagrams ─────────────────────── */
+
+.arch-diagram {
+    margin: 1em 0;
+    padding: 0.8em;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.arch-layer {
+    margin: 0.5em 0;
+    padding: 0.6em;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.arch-layer-title {
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 0.4em;
+    color: #333;
+}
+
+.arch-nodes-row {
+    display: block;
+    text-align: center;
+    margin: 0.3em 0;
+}
+
+.arch-node {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%;
+    min-width: 80px;
+    padding: 0.4em 0.6em;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #f0f4ff;
+    font-size: 0.9em;
+    text-align: center;
+    margin: 0.2em 1%;
+}
+
+.arch-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 45%;
+    min-width: 120px;
+    padding: 0.5em 0.7em;
+    border: 1px solid #ddd;
+    border-left: 3px solid #4a90d9;
+    border-radius: 3px;
+    background: #f8faff;
+    font-size: 0.9em;
+    margin: 0.2em 1%;
+}
+
+.arch-arrow {
+    text-align: center;
+    color: #4a90d9;
+    font-size: 1em;
+    margin: 0.3em 0;
+    letter-spacing: 0.5em;
+}
+
+/* ─── Inline code ────────────────────────────────────── */
+
+code {
+    font-family: "Menlo", "Consolas", "Courier New", monospace;
+    font-size: 0.85em;
+    background: #f0f0f0;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+/* ─── Tables ─────────────────────────────────────────── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8em 0;
+    font-size: 0.9em;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.4em 0.6em;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f0f0f0;
+    font-weight: 600;
+}
+
+/* ─── Blockquotes ────────────────────────────────────── */
+
+blockquote {
+    margin: 0.8em 0;
+    padding: 0.5em 0.8em;
+    border-left: 4px solid #666;
+    background: #fafafa;
+    font-style: normal;
+}
+
+blockquote p {
+    margin: 0.3em 0;
+}
+
+/* ─── Lists ──────────────────────────────────────────── */
+
+ul, ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.2em;
+}
+
+/* ─── Links ──────────────────────────────────────────── */
+
+a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.external-link {
+    color: #1a73e8;
+}
+
+/* ─── Horizontal rule ────────────────────────────────── */
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 1em 0;
+}
+
+/* ─── Callout styles (8 types) ───────────────────────── */
+
+.callout {
+    margin: 0.8em 0;
+    padding: 0.6em 0.8em;
+    border-radius: 4px;
+    border-left: 4px solid #ccc;
+}
+
+.callout-label {
+    font-weight: 700;
+    font-size: 0.95em;
+    display: block;
+    margin-bottom: 0.3em;
+}
+
+.callout-note {
+    background: #e8f0fe;
+    border-left-color: #4a90d9;
+}
+
+.callout-note .callout-label {
+    color: #2a6ab8;
+}
+
+.callout-tip {
+    background: #e8f8e8;
+    border-left-color: #2e8b57;
+}
+
+.callout-tip .callout-label {
+    color: #1e6b3a;
+}
+
+.callout-info {
+    background: #e8f4fd;
+    border-left-color: #5b9bd5;
+}
+
+.callout-info .callout-label {
+    color: #3a7ab5;
+}
+
+.callout-warning {
+    background: #fff8e8;
+    border-left-color: #e09040;
+}
+
+.callout-warning .callout-label {
+    color: #b87020;
+}
+
+.callout-danger {
+    background: #fde8e8;
+    border-left-color: #d94040;
+}
+
+.callout-danger .callout-label {
+    color: #b82020;
+}
+
+.callout-caution {
+    background: #fff5e0;
+    border-left-color: #cc7a00;
+}
+
+.callout-caution .callout-label {
+    color: #a06000;
+}
+
+.callout-sop {
+    background: #f0e8f8;
+    border-left-color: #7b5ea7;
+}
+
+.callout-sop .callout-label {
+    color: #5a3e87;
+}
+
+.callout-concept {
+    background: #e0f0f0;
+    border-left-color: #2a8a8a;
+}
+
+.callout-concept .callout-label {
+    color: #1a6a6a;
+}
+
+/* ─── Learning guide blocks ──────────────────────────── */
+
+.study-guide {
+    margin: 1em 0;
+    padding: 0.8em 1em;
+    border: 2px dashed #2e8b57;
+    border-radius: 6px;
+    background: #f0faf0;
+}
+
+.study-summary {
+    margin: 1em 0;
+    padding: 0.8em 1em;
+    border: 2px dashed #4a90d9;
+    border-radius: 6px;
+    background: #f0f5ff;
+}
+
+.study-disclaimer {
+    font-size: 0.8em;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 0.5em;
+}
+
+.study-guide h4,
+.study-summary h4 {
+    color: #2a6ab8;
+    margin-top: 0.3em;
+}
+
+.study-guide ul,
+.study-summary ul {
+    padding-left: 1.2em;
+}
+
+.study-guide li,
+.study-summary li {
+    margin-bottom: 0.3em;
+}
+
+/* ─── Diagram flow template ──────────────────────────── */
+
+.diagram-flow {
+    margin: 1em 0;
+    padding: 0.8em;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.diagram-flow-title {
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 0.6em;
+    color: #333;
+    text-align: center;
+}
+
+.diagram-flow-step {
+    padding: 0.5em 0.8em;
+    margin: 0.3em auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    text-align: center;
+    max-width: 85%;
+    font-size: 0.9em;
+}
+
+.diagram-flow-step small {
+    color: #666;
+}
+
+.diagram-flow-arrow {
+    text-align: center;
+    color: #4a90d9;
+    font-size: 1.1em;
+    margin: 0.2em 0;
+}
+
+.diagram-flow-branch {
+    text-align: center;
+    margin: 0.3em 0;
+}
+
+.diagram-flow-branch-step {
+    display: inline-block;
+    vertical-align: top;
+    width: 42%;
+    padding: 0.4em 0.6em;
+    margin: 0.3em 2%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.85em;
+    text-align: center;
+}
+
+/* ─── Diagram lifecycle template ─────────────────────── */
+
+.diagram-lifecycle {
+    margin: 1em 0;
+    padding: 0.8em;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.diagram-lifecycle-title {
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 0.6em;
+    color: #333;
+    text-align: center;
+}
+
+.diagram-lifecycle-stage {
+    padding: 0.5em 0.8em;
+    margin: 0.3em auto;
+    border-left: 4px solid #4a90d9;
+    background: #fff;
+    max-width: 90%;
+}
+
+.diagram-lifecycle-num {
+    display: inline-block;
+    width: 1.8em;
+    height: 1.8em;
+    line-height: 1.8em;
+    text-align: center;
+    background: #4a90d9;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-right: 0.5em;
+}
+
+.diagram-lifecycle-label {
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.diagram-lifecycle-desc {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 0.2em;
+}
