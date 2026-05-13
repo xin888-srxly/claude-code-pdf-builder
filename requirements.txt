@@ -1,4 +1,6 @@
 requests>=2.31
 beautifulsoup4>=4.12
 markdownify>=0.14
+markdown>=3.5
+ebooklib>=0.18
 weasyprint>=60

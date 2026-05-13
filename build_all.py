@@ -19,30 +19,38 @@ AGENTS = ["claude-code", "hermes-agent"]
 
 
 def build_agent(agent_dir: str) -> bool:
-    """Run fetch + build for an agent directory."""
+    """Run fetch + build for an agent directory.
+
+    Fetch is optional: if <agent_dir>/fetch_docs.py does not exist,
+    the fetch step is skipped (useful when markdown is already cached).
+    """
     agent_path = Path(__file__).parent / agent_dir
     if not agent_path.is_dir():
         print(f"  [SKIP] {agent_dir}/ not found")
         return False
 
-    fetch_script = agent_path / "fetch_docs.py"
     build_script = agent_path / "build_all.py"
+    fetch_script = agent_path / "fetch_docs.py"
 
-    if not fetch_script.exists() or not build_script.exists():
-        print(f"  [SKIP] {agent_dir}/ missing scripts")
+    if not build_script.exists():
+        print(f"  [SKIP] {agent_dir}/ missing build script")
         return False
 
-    print(f"\n{'=' * 60}")
-    print(f"  {agent_dir} — Fetch")
-    print(f"{'=' * 60}")
-    result = subprocess.run(
-        [sys.executable, str(fetch_script)],
-        cwd=str(agent_path),
-        check=False,
-    )
-    if result.returncode != 0:
-        print(f"  [ERR] {agent_dir} fetch failed (exit {result.returncode})")
-        return False
+    # Optional fetch step
+    if fetch_script.exists():
+        print(f"\n{'=' * 60}")
+        print(f"  {agent_dir} — Fetch")
+        print(f"{'=' * 60}")
+        result = subprocess.run(
+            [sys.executable, str(fetch_script)],
+            cwd=str(agent_path),
+            check=False,
+        )
+        if result.returncode != 0:
+            print(f"  [ERR] {agent_dir} fetch failed (exit {result.returncode})")
+            return False
+    else:
+        print(f"  [SKIP] {agent_dir}/ no fetch script, using cached data")
 
     print(f"\n{'=' * 60}")
     print(f"  {agent_dir} — Build EPUBs")
