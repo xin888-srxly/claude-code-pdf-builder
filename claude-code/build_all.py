@@ -3,6 +3,7 @@
 claude-code/build_all.py — Build all 7 Claude Code EPUB volumes.
 
 Uses shared/ modules for EPUB building, link processing, and reporting.
+Goes through ClaudeDocsSource from the sources/ package.
 
 Usage:
     cd claude-code
@@ -18,19 +19,7 @@ _parent_dir = str(Path(__file__).parent.parent)
 sys.path.insert(0, _this_dir)
 sys.path.insert(1, _parent_dir)
 
-# Import root-level config (Claude Code config is at project root)
-from config import (
-    ALL_SLUGS,
-    ASSETS_DIR,
-    BUILD_REPORT,
-    FALLBACK_EN_SLUGS,
-    MARKDOWN_DIR,
-    OUTPUT_DIR,
-    STYLES_DIR,
-    TITLE_MAP,
-    VOLUMES,
-)
-
+import config
 from shared.epub_builder import build_volume
 from shared.report import write_final_report
 
@@ -38,12 +27,12 @@ from shared.report import write_final_report
 def main():
     print("=== Claude Code Full Build — 7 Volumes ===\n")
 
-    Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
-    Path(ASSETS_DIR).mkdir(parents=True, exist_ok=True)
+    Path(config.OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
+    Path(config.ASSETS_DIR).mkdir(parents=True, exist_ok=True)
 
     # Read fetch reports from build-report.md
     fetch_reports: list[dict] = []
-    report_path = Path(BUILD_REPORT)
+    report_path = Path(config.BUILD_REPORT)
     if report_path.exists():
         text = report_path.read_text(encoding="utf-8")
         for line in text.split("\n"):
@@ -63,14 +52,14 @@ def main():
         try:
             result = build_volume(
                 vid,
-                volumes=VOLUMES,
-                all_slugs=ALL_SLUGS,
-                title_map=TITLE_MAP,
-                fallback_en_slugs=FALLBACK_EN_SLUGS,
-                markdown_dir=MARKDOWN_DIR,
-                styles_dir=STYLES_DIR,
-                output_dir=OUTPUT_DIR,
-                assets_dir=ASSETS_DIR,
+                volumes=config.VOLUMES,
+                all_slugs=config.ALL_SLUGS,
+                title_map=config.TITLE_MAP,
+                fallback_en_slugs=config.FALLBACK_EN_SLUGS,
+                markdown_dir=config.MARKDOWN_DIR,
+                styles_dir=config.STYLES_DIR,
+                output_dir=config.OUTPUT_DIR,
+                assets_dir=config.ASSETS_DIR,
                 docs_base="https://code.claude.com",
                 book_title_template="Claude Code 中文文档 — {vol_name}",
                 book_language="zh-CN",
@@ -83,7 +72,7 @@ def main():
             print(f"\n  [ERR] Volume {vid} failed: {e}")
             vol_results.append({
                 "vol_id": vid,
-                "vol_name": VOLUMES[vid]["name"],
+                "vol_name": config.VOLUMES[vid]["name"],
                 "chapters": 0,
                 "error": str(e),
             })
@@ -93,7 +82,7 @@ def main():
     write_final_report(
         vol_results,
         fetch_reports,
-        BUILD_REPORT,
+        config.BUILD_REPORT,
         project_title="Claude Code 中文文档全量归档",
     )
     print("\n=== All done ===")

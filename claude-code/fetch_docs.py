@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
 """
-claude-code/fetch_docs.py — Wrapper that runs the root-level fetch_docs.py.
+claude-code/fetch_docs.py — Fetch Claude Code docs via ClaudeDocsSource.
 
-The actual Claude Code fetching logic is in the root fetch_docs.py
-which imports from the root config.py.
+Usage:
+    cd claude-code
+    python fetch_docs.py
 """
 
-import subprocess
 import sys
 from pathlib import Path
 
-root_fetch = Path(__file__).parent.parent / "fetch_docs.py"
-subprocess.run([sys.executable, str(root_fetch)], check=True)
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from sources.claude_code_docs import ClaudeDocsSource
+
+
+def main():
+    source = ClaudeDocsSource()
+    source.fetch()
+
+
+if __name__ == "__main__":
+    main()
